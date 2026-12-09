@@ -67,8 +67,7 @@ async function checkEvm(){
  if(!/^0x[a-fA-F0-9]{40}$/.test(a)){$("evmStatus").textContent="地址格式不正确";return}
  $("checkEvm").disabled=true;$("evmStatus").textContent="正在查询 Ethereum 公共 RPC…";
  try{
-  const d=await getJson("https://cloudflare-eth.com/");
-  // JSON-RPC POST is used below; no credential is sent.
+  // Public JSON-RPC POST; no credential is sent.
   const r=await fetch("https://cloudflare-eth.com/",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",method:"eth_getBalance",params:[a,"latest"],id:1})});
   if(!r.ok)throw Error("RPC HTTP "+r.status);const j=await r.json();if(j.error||!j.result)throw Error("RPC response error");
   const wei=BigInt(j.result);const whole=wei/1000000000000000000n;const frac=(wei%1000000000000000000n).toString().padStart(18,"0").slice(0,6);
